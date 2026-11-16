@@ -1,0 +1,28 @@
+{
+  "id": "zoom-meeting",
+  "name": "Zoom Meeting",
+  "version": "0.1.0",
+  "author": "Plugin Team",
+  "description": "Adds a 'Add Zoom meeting' button to the calendar event form. Meetings are created through a server-side sidecar; the Zoom secret and tokens never reach the browser.",
+  "type": "ui-extension",
+  "permissions": [
+    "calendar:read",
+    "ui:calendar-action",
+    "http:post"
+  ],
+  "entrypoint": "index.js",
+  "minAppVersion": "1.20.0",
+  "apiPostPaths": [
+    "/api/zoom/"
+  ],
+  "locales": {
+    "de": {
+      "button.add": "Zoom-Meeting hinzufügen",
+      "button.dummy": "Zoom-Button funktioniert (Gerüst)"
+    },
+    "en": {
+      "button.add": "Add Zoom meeting",
+      "button.dummy": "Zoom button works (scaffold)"
+    }
+  }
+}

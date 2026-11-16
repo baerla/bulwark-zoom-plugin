@@ -1,0 +1,10 @@
+{
+  "name": "zoom-meeting-sidecar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "start": "node index.js"
+  }
+}
