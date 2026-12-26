@@ -1,4 +1,20 @@
 {
   "button.add": "Add Zoom meeting",
-  "button.dummy": "Zoom button works (scaffold)"
+  "button.change": "Change",
+  "prompt.title": "Personal Zoom room",
+  "prompt.message": "Enter the personal meeting link, meeting ID or alias from your Zoom profile.",
+  "prompt.current": "Saved: {link}",
+  "prompt.label": "Link, ID or alias",
+  "prompt.save": "Save",
+  "prompt.invalid": "That is not a valid Zoom link, meeting ID or alias.",
+  "replace.title": "Replace meeting link?",
+  "replace.message": "The event already has a link: {link}",
+  "replace.confirm": "Replace",
+  "conflict.title": "Another event is close",
+  "conflict.message": "\"{title}\" ({start}–{end}) overlaps or is within 15 minutes. Insert the link anyway?",
+  "conflict.untitled": "Untitled",
+  "conflict.insert": "Insert",
+  "conflict.unchecked": "Could not check the calendar for nearby events.",
+  "error.generic": "Could not insert the Zoom link.",
+  "conflict.unsaved": "Could not remember this event for later warnings."
 }

@@ -1,37 +1,28 @@
 # Zoom Meeting Plugin für Bulwark
 
-Bulwark-Plugin: Button "Zoom-Meeting hinzufügen" im Formular "Termin erstellen". Ein Klick legt über einen Sidecar ein Zoom-Meeting an und trägt den Beitrittslink ins Feld "Meeting-Link" ein. Der Einladungstext wird in einem Dialog zum Kopieren angezeigt.
+Button "Zoom-Meeting hinzufügen" unter dem Feld "Meeting-Link" im Terminformular. Er trägt den Persönlichen Meeting-Link des Users ein. Kein Zoom-API-Zugriff, keine Zoom-App, kein Server, keine Secrets (siehe `docs/adr/0001-persoenlicher-raum-statt-zoom-api.md`).
 
-- Architektur und Recherche: `HANDOFF.md`
-- Sidecar (Zoom-Secret und User-Tokens): `server/README.md`
-- Tests: `npm test` · Build: `npm run build` · ZIP: `npm run package` (`dist/zoom-meeting.zip`)
+## Bedienung
 
-Der vollständige Admin-Leitfaden (Zoom-App, Sidecar, Reverse Proxy, Installation) folgt in Phase 5.
+- Beim ersten Klick wird nach dem persönlichen Link, der Meeting-ID oder dem Alias gefragt. "Ändern" neben dem Button ersetzt den Wert.
+- Das Plugin merkt sich (ID, Beginn, Ende) die Termine, auf denen der Button geklickt wurde; vergangene werden beim nächsten Klick entfernt. Liegt ein solcher Termin höchstens 15 Minuten entfernt oder überschneidet er sich, wird vor dem Einfügen nachgefragt.
+- Empfehlung an die User: im eigenen Zoom-Raum den Warteraum einschalten, weil alle Termine denselben Raum nutzen.
+
+## Einschränkungen
+
+- Die Warnung kennt nur Termine, auf denen der Button geklickt wurde (Bulwark zeigt Plugins den Meeting-Link anderer Termine nicht). Sie müssen auch im Kalender stehen.
+- Ein neuer Termin hat beim Klick noch keine ID. Ändert man danach vor dem Speichern die Zeit, wird er nicht erkannt.
+- Bei Serien und nachträglich verschobenen Terminen zählt für das Aufräumen die Zeit beim Klick; danach wird nicht mehr gewarnt.
+- Geprüft wird nur beim Klick und bei Serien nur der erste Termin; ganztägige Termine nicht.
+- Die Formularzeit wird in der Zeitzone des Users gelesen. Wählt man im Formular eine andere Zone, prüft die Warnung den falschen Zeitraum.
+- Bei bloßer ID oder Alias entsteht ein `zoom.us`-Link ohne Passcode. Mit dem vollständigen Link aus dem Zoom-Profil bleibt der Passcode erhalten.
+
+## Installation
+
+Bulwark ab 1.22. `npm install && npm run build && npm run package`, dann `dist/zoom-meeting.zip` in der Admin-Konsole hochladen und aktivieren.
+
+Damit der gespeicherte Link in allen Browsern eines Accounts verfügbar ist, muss die Einstellungs-Synchronisation laufen (`SETTINGS_SYNC_ENABLED=true`, setzt `SESSION_SECRET` voraus). Ohne sie gilt er pro Browser.
 
 ## Offene Aufgaben
 
-### Phase 3: Live-Gate (braucht den Menschen)
-- [ ] Zoom "General App" (user-managed) anlegen, Scopes `meeting:write:meeting` und `meeting:read:invitation`, Redirect `https://<mail-host>/api/zoom/callback` in die Allow-List eintragen.
-- [ ] OIDC-Issuer-URL klären (`OIDC_ISSUER_URL`).
-- [ ] Sidecar mit allen Env-Variablen starten (nur in der Container-Umgebung, nie im Repo) und Reverse-Proxy-Eintrag für `/api/zoom/` setzen.
-- [ ] Live prüfen: Test-User verbindet Zoom, `POST /api/zoom/meetings` legt ein Test-Meeting an, stiller Refresh nach Ablauf des Access-Tokens, Widerruf in Zoom führt zu `not_connected`.
-- [ ] Echte Fehlerform bei ungültigem Refresh-Token in `HANDOFF.md` festhalten.
-- [ ] Health-Check des laufenden Containers prüfen (`docker build` läuft, Health-Check wurde nicht ausgeführt).
-
-### Phase 4: Kernfunktion
-- [ ] `src/lib/form.js`: `eventData` auf Zoom-Request abbilden (Dauer aus start/end, `:00` an `start_time`, Zeitzone `api.user.getTimeZone()`, Ganztägig erkennen).
-- [ ] `src/lib/client.js`: `api.http.post`-Wrapper und Fehlercode-zu-i18n-Zuordnung; HTTP 409 mit `not_connected` behandeln.
-- [ ] Button-Ablauf in `src/ui/zoom-button.js`: Busy-Guard (Doppelklick), Ganztägig deaktivieren, Rückfrage bei vorhandenem Link, `not_connected` → `/connect` + `openExternalUrl`, Erfolg → `setVirtualLocation(joinUrl)`.
-- [ ] `src/ui/invite-dialog.js`: Einladungstext mit Kopieren-Button (Clipboard-API mit Fallback).
-- [ ] Unit-Tests für Mapping, Button-Ablauf und Dialog.
-
-### Phase 5: Härtung und Paket
-- [ ] Fehlerpfade, i18n (de/en), Tests vervollständigen.
-- [ ] `scripts/check-upload.mjs` (verbotene Muster, Größen-/Typlimits).
-- [ ] Production-Build-Test; offen aus Phase 2: englische UI, dunkles Theme.
-- [ ] Vollständige Admin-README, ZIP, Upload über die Admin-Konsole ohne Warnung.
-- [ ] Security-Review (Token-Handling, State/CSRF am Callback, keine Secrets in Logs).
-- [ ] End-to-End mit echtem Zoom-Test-Account (abweichende Browser-Zeitzone, Link im Popover, Einladung im Versand).
-
-### v2-Kandidaten (nicht im Scope)
-- Meeting synchron halten bei Verschieben/Löschen, Beschreibung schreiben sobald der Host es erlaubt, Passwort-Login im Sidecar.
+- [ ] Im echten Webmail (1.23) testen: Dialoge, Einfügen, Warnung, Synchronisation, englische UI, dunkles Theme.

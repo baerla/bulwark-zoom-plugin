@@ -1,4 +1,20 @@
 {
   "button.add": "Zoom-Meeting hinzufügen",
-  "button.dummy": "Zoom-Button funktioniert (Gerüst)"
+  "button.change": "Ändern",
+  "prompt.title": "Persönlicher Zoom-Raum",
+  "prompt.message": "Persönlichen Meeting-Link, Meeting-ID oder Alias aus deinem Zoom-Profil eingeben.",
+  "prompt.current": "Gespeichert: {link}",
+  "prompt.label": "Link, ID oder Alias",
+  "prompt.save": "Speichern",
+  "prompt.invalid": "Das ist kein gültiger Zoom-Link, keine Meeting-ID und kein Alias.",
+  "replace.title": "Meeting-Link ersetzen?",
+  "replace.message": "Der Termin hat schon einen Link: {link}",
+  "replace.confirm": "Ersetzen",
+  "conflict.title": "Termin in der Nähe",
+  "conflict.message": "\"{title}\" ({start}–{end}) überschneidet sich oder liegt höchstens 15 Minuten entfernt. Link trotzdem einfügen?",
+  "conflict.untitled": "Ohne Titel",
+  "conflict.insert": "Einfügen",
+  "conflict.unchecked": "Der Kalender konnte nicht auf nahe Termine geprüft werden.",
+  "error.generic": "Der Zoom-Link konnte nicht eingefügt werden.",
+  "conflict.unsaved": "Der Termin konnte nicht für spätere Warnungen gespeichert werden."
 }

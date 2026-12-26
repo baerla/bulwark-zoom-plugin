@@ -1,3 +1,5 @@
+> **Überholt (26. Dez. 2026):** Der Ansatz mit Zoom-API und Sidecar wurde verworfen, siehe `docs/adr/0001-persoenlicher-raum-statt-zoom-api.md`. Aktueller Stand: `README.md`.
+
 Handoff: Zoom-Meeting-Plugin für Bulwark
 16. Nov. 2026 · @Patrick Bär
 Ziel und Scope

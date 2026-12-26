@@ -1,28 +1,54 @@
 {
   "id": "zoom-meeting",
   "name": "Zoom Meeting",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Plugin Team",
-  "description": "Adds a 'Add Zoom meeting' button to the calendar event form. Meetings are created through a server-side sidecar; the Zoom secret and tokens never reach the browser.",
+  "description": "Adds an 'Add Zoom meeting' button to the calendar event form that inserts your personal Zoom meeting link.",
   "type": "ui-extension",
   "permissions": [
     "calendar:read",
-    "ui:calendar-action",
-    "http:post"
+    "ui:calendar-action"
   ],
   "entrypoint": "index.js",
-  "minAppVersion": "1.20.0",
-  "apiPostPaths": [
-    "/api/zoom/"
-  ],
+  "minAppVersion": "1.22.0",
   "locales": {
     "de": {
       "button.add": "Zoom-Meeting hinzufügen",
-      "button.dummy": "Zoom-Button funktioniert (Gerüst)"
+      "button.change": "Ändern",
+      "prompt.title": "Persönlicher Zoom-Raum",
+      "prompt.message": "Persönlichen Meeting-Link, Meeting-ID oder Alias aus deinem Zoom-Profil eingeben.",
+      "prompt.current": "Gespeichert: {link}",
+      "prompt.label": "Link, ID oder Alias",
+      "prompt.save": "Speichern",
+      "prompt.invalid": "Das ist kein gültiger Zoom-Link, keine Meeting-ID und kein Alias.",
+      "replace.title": "Meeting-Link ersetzen?",
+      "replace.message": "Der Termin hat schon einen Link: {link}",
+      "replace.confirm": "Ersetzen",
+      "conflict.title": "Termin in der Nähe",
+      "conflict.message": "\"{title}\" ({start}–{end}) überschneidet sich oder liegt höchstens 15 Minuten entfernt. Link trotzdem einfügen?",
+      "conflict.untitled": "Ohne Titel",
+      "conflict.insert": "Einfügen",
+      "conflict.unchecked": "Der Kalender konnte nicht auf nahe Termine geprüft werden.",
+      "error.generic": "Der Zoom-Link konnte nicht eingefügt werden."
     },
     "en": {
       "button.add": "Add Zoom meeting",
-      "button.dummy": "Zoom button works (scaffold)"
+      "button.change": "Change",
+      "prompt.title": "Personal Zoom room",
+      "prompt.message": "Enter the personal meeting link, meeting ID or alias from your Zoom profile.",
+      "prompt.current": "Saved: {link}",
+      "prompt.label": "Link, ID or alias",
+      "prompt.save": "Save",
+      "prompt.invalid": "That is not a valid Zoom link, meeting ID or alias.",
+      "replace.title": "Replace meeting link?",
+      "replace.message": "The event already has a link: {link}",
+      "replace.confirm": "Replace",
+      "conflict.title": "Another event is close",
+      "conflict.message": "\"{title}\" ({start}–{end}) overlaps or is within 15 minutes. Insert the link anyway?",
+      "conflict.untitled": "Untitled",
+      "conflict.insert": "Insert",
+      "conflict.unchecked": "Could not check the calendar for nearby events.",
+      "error.generic": "Could not insert the Zoom link."
     }
   }
 }
